@@ -31,3 +31,6 @@ Controller (Named Beans): Gerencia o estado da tela e a comunicação com o back
 Facade (Business): Camada de serviço que encapsula as regras de negócio.
 
 DAO (Persistence): Abstração do acesso aos dado
+
+
+<img width="1312" height="561" alt="image" src="https://github.com/user-attachments/assets/8bd64bec-4540-4924-8163-a34bbb133650" />
