@@ -1,0 +1,48 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <p:dataView value="#{dashboardControllerBean.lista}" var="roupa" layout="grid">
+        <p:dataViewGridItem>
+            <p:card style="width: 100%; margin-bottom: 1em; position: relative;">
+                <div style="position: absolute; top: 10px; right: 10px; z-index: 10">
+                    <p:tag severity="#{roupa.quantidade lt 5 ? 'danger' : 'success'}"
+                           value="#{roupa.quantidade lt 5 ? 'REPOR ESTOQUE' : 'ESTOQUE OK'}" rounded="true" />
+                </div>
+
+                <f:facet name="header">
+                    <p:graphicImage url="#{empty roupa.urlImagem ? 'https://via.placeholder.com/200' : roupa.urlImagem}"
+                                    style="width: 100%; height: 200px; object-fit: cover;"/>
+                </f:facet>
+
+                <div style="text-align: center;">
+                    <h:outputText value="#{roupa.nome}" style="font-weight: bold; display: block; margin: 10px 0;" />
+                    <h:outputText value="Estoque: #{roupa.quantidade} un." style="color: #666; font-size: 0.9em" />
+                    <h:outputText value="#{roupa.preco}" style="display:block; font-size: 1.3em; color: #27ae60; font-weight: bold; margin-top: 5px">
+                        <f:convertNumber type="currency" currencySymbol="R$" />
+                    </h:outputText>
+                </div>
+
+                <f:facet name="footer">
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <p:commandButton icon="pi pi-pencil" value="Editar"
+                                         actionListener="#{dashboardControllerBean.prepararEdicao(roupa)}"
+                                         update=":formPrincipal"
+                                         process="@this"
+                                         styleClass="ui-button-outlined ui-button-info" />
+
+                        <p:commandButton icon="pi pi-trash" value="Excluir"
+                                         actionListener="#{dashboardControllerBean.excluir(roupa)}"
+                                         update=":formPrincipal"
+                                         process="@this"
+                                         styleClass="ui-button-outlined ui-button-danger">
+                            <p:confirm header="Confirmação" message="Excluir este item?" icon="pi pi-exclamation-triangle" />
+                        </p:commandButton>
+                    </div>
+                </f:facet>
+            </p:card>
+        </p:dataViewGridItem>
+    </p:dataView>
+</ui:composition>
